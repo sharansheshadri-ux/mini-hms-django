@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: auto; width: 100%;">
+    
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'success' %}
+                <div style="padding: 1rem; margin-bottom: 1.5rem; border-radius: 8px; background: #dcfce7; color: #166534; border: 1px solid #166534;">
+                    <i class="fas fa-check-circle"></i> {{ message }}
+                </div>
+            {% else %}
+                <div style="padding: 1rem; margin-bottom: 1.5rem; border-radius: 8px; background: #fee2e2; color: #b91c1c; border: 1px solid #b91c1c;">
+                    <i class="fas fa-exclamation-circle"></i> {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h1 style="margin: 0; font-size: 2rem; color: #1e293b;">Doctor Dashboard</h1>
+            <p style="color: #64748b; margin-top: 5px;">Welcome back, Dr. {{ user.username }}</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+            <a href="{% url 'google_connect' %}" class="btn" style="background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px;">
+                <i class="fab fa-google" style="color: #4285F4;"></i> Sync Calendar
+            </a>
+            <a href="{% url 'add_availability' %}" class="btn" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-plus"></i> Add New Slot
+            </a>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+        <div class="card" style="margin: 0; padding: 1.5rem; text-align: center; max-width: none;">
+            <span style="color: #64748b; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Total Slots</span>
+            <h2 style="margin: 10px 0 0 0; color: #2563eb; font-size: 2.2rem;">{{ total_slots_count }}</h2>
+        </div>
+        <div class="card" style="margin: 0; padding: 1.5rem; text-align: center; max-width: none;">
+            <span style="color: #64748b; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Booked Appointments</span>
+            <h2 style="margin: 10px 0 0 0; color: #10b981; font-size: 2.2rem;">{{ booked_slots_count }}</h2>
+        </div>
+    </div>
+
+    <div class="card" style="max-width: none; padding: 0; overflow: hidden; border: 1px solid #e2e8f0;">
+        <div style="padding: 1.5rem; border-bottom: 1px solid #f1f5f9; background: #fff;">
+            <h3 style="margin: 0; color: #1e293b;"><i class="fas fa-calendar-alt" style="margin-right: 8px; color: #2563eb;"></i> Your Schedule</h3>
+        </div>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                    <tr>
+                        <th style="padding: 1rem; color: #64748b; font-size: 0.85rem; font-weight: 600;">DATE</th>
+                        <th style="padding: 1rem; color: #64748b; font-size: 0.85rem; font-weight: 600;">TIME WINDOW</th>
+                        <th style="padding: 1rem; color: #64748b; font-size: 0.85rem; font-weight: 600;">PATIENT</th>
+                        <th style="padding: 1rem; color: #64748b; font-size: 0.85rem; font-weight: 600;">STATUS / ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for slot in booked_slots %}
+                    <tr style="border-bottom: 1px solid #f1f5f9; background: #fff;">
+                        <td style="padding: 1rem; font-weight: 600; color: #1e293b;">{{ slot.date }}</td>
+                        <td style="padding: 1rem; color: #475569;">{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</td>
+                        <td style="padding: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="width: 28px; height: 28px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2563eb;">
+                                    <i class="fas fa-user" style="font-size: 0.75rem;"></i>
+                                </div>
+                                <span style="font-weight: 500; color: #1e293b;">{{ slot.patient.username }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 1rem;">
+                            <span style="background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px;">BOOKED</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% for slot in available_slots %}
+                    <tr style="border-bottom: 1px solid #f1f5f9; background: #fff;">
+                        <td style="padding: 1rem; font-weight: 600; color: #1e293b;">{{ slot.date }}</td>
+                        <td style="padding: 1rem; color: #475569;">{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</td>
+                        <td style="padding: 1rem; color: #94a3b8; font-style: italic;">No booking yet</td>
+                        <td style="padding: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <span style="background: #f1f5f9; color: #475569; padding: 6px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px;">OPEN</span>
+                                
+                                <a href="{% url 'edit_availability' slot.id %}" style="color: #2563eb; text-decoration: none;" title="Edit Time">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+
+                                <a href="{% url 'delete_availability' slot.id %}" 
+                                   onclick="return confirm('Delete this availability slot?');"
+                                   style="color: #ef4444;" title="Delete Slot">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not available_slots and not booked_slots %}
+                    <tr>
+                        <td colspan="4" style="padding: 4rem; text-align: center; color: #94a3b8;">
+                            <i class="far fa-calendar-times" style="font-size: 3rem; margin-bottom: 1rem; display: block; color: #e2e8f0;"></i>
+                            <p>No availability slots found. Click "Add New Slot" to get started.</p>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

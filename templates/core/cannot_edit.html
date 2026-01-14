@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Action Not Allowed</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+    }
+    .card {
+      width: 400px;
+      margin: 120px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #dc3545;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Action Not Allowed</h2>
+  <p>This appointment is already booked and cannot be edited.</p>
+  <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

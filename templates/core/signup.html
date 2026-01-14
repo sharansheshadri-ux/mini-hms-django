@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-top: 0; font-size: 1.8rem; color: #1e293b;">Create Account</h2>
+    <p style="color: #64748b; margin-bottom: 2rem;">Join our healthcare community today.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <label><i class="fas fa-user"></i> Username</label>
+        <input name="username" placeholder="johndoe" required>
+
+        <label><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" name="email" placeholder="john@example.com" required>
+
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input name="password" type="password" placeholder="••••••••" required>
+
+        <label><i class="fas fa-user-tag"></i> I am a...</label>
+        <select name="role">
+            <option value="PATIENT">Patient (Looking for Care)</option>
+            <option value="DOCTOR">Doctor (Providing Care)</option>
+        </select>
+
+        <button type="submit" class="btn" style="width: 100%; font-size: 1rem;">
+            Get Started <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+        </button>
+    </form>
+
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; text-align: center;">
+        <p style="color: #64748b; font-size: 0.95rem;">
+            Already have an account? 
+            <a href="{% url 'login' %}" style="color: #2563eb; font-weight: 600; text-decoration: none;">Sign In</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

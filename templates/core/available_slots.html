@@ -1,0 +1,12 @@
+<h2>All Available Doctor Slots</h2>
+{% for slot in slots %}
+    <div style="border: 1px solid black; margin: 10px; padding: 10px;">
+        <p>Doctor: {{ slot.doctor.username }}</p>
+        <p>Time: {{ slot.start_time }} on {{ slot.date }}</p>
+        <a href="{% url 'book_slot' slot.id %}">Book This Slot</a>
+    </div>
+{% empty %}
+    <p>No slots available right now. Ask a doctor to add some!</p>
+{% endfor %}
+<br>
+<a href="{% url 'patient_dashboard' %}">Back to Dashboard</a>

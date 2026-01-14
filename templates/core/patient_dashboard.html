@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 900px; margin: auto; width: 100%;">
+    <div style="margin-bottom: 2.5rem;">
+        <h1 style="font-size: 2.2rem; color: #1e293b; margin-bottom: 0.5rem;">
+            Welcome back, {{ user.username }}! 👋
+        </h1>
+        <p style="color: #64748b; font-size: 1.1rem;">What would you like to do today?</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        
+        <div class="card" style="margin: 0; max-width: none; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="color: #2563eb; font-size: 2.5rem; margin-bottom: 1.5rem;">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 0.75rem;">Book Appointment</h3>
+                <p style="color: #64748b; line-height: 1.6; margin-bottom: 2rem;">
+                    Browse our list of verified doctors and secure your consultation slot in just a few clicks.
+                </p>
+            </div>
+            <a href="{% url 'available_slots' %}" class="btn" style="width: fit-content; padding: 0.75rem 2rem;">
+                Find Slots <i class="fas fa-search" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+
+        <div class="card" style="margin: 0; max-width: none; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="color: #10b981; font-size: 2.5rem; margin-bottom: 1.5rem;">
+                    <i class="fab fa-google"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 0.75rem;">Google Calendar Sync</h3>
+                <p style="color: #64748b; line-height: 1.6; margin-bottom: 2rem;">
+                    Sync your appointments with your Google account to receive notifications and reminders on your phone.
+                </p>
+            </div>
+            <a href="{% url 'google_connect' %}" class="btn" style="background: #10b981; width: fit-content; padding: 0.75rem 2rem;">
+                Connect Now <i class="fas fa-sync" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <div style="margin-top: 3rem; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 2rem;">
+        <p style="color: #94a3b8; font-size: 0.9rem;">Current Session Role: <span style="font-weight: 600; color: #64748b;">{{ user.role }}</span></p>
+    </div>
+</div>
+{% endblock %}

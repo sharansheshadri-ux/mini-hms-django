@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 400px;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="background: #eff6ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+            <i class="fas fa-user-lock" style="color: #2563eb; font-size: 1.5rem;"></i>
+        </div>
+        <h2 style="margin: 0; font-size: 1.8rem; color: #1e293b;">Welcome Back</h2>
+        <p style="color: #64748b; margin-top: 0.5rem;">Please enter your details to sign in.</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: #475569;">
+                <i class="fas fa-user-circle" style="margin-right: 5px;"></i> Username
+            </label>
+            <input name="username" placeholder="Enter your username" required 
+                   style="margin-bottom: 0; border: 1px solid #cbd5e1; transition: border-color 0.2s;">
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: #475569;">
+                <i class="fas fa-key" style="margin-right: 5px;"></i> Password
+            </label>
+            <input name="password" type="password" placeholder="••••••••" required
+                   style="margin-bottom: 0; border: 1px solid #cbd5e1;">
+        </div>
+
+        <div style="text-align: right; margin-bottom: 2rem;">
+            <a href="#" style="font-size: 0.85rem; color: #2563eb; text-decoration: none;">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; font-size: 1rem; padding: 0.8rem;">
+            Sign In <i class="fas fa-sign-in-alt" style="margin-left: 8px;"></i>
+        </button>
+    </form>
+
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; text-align: center;">
+        <p style="color: #64748b; font-size: 0.95rem;">
+            New to the platform? 
+            <a href="{% url 'signup' %}" style="color: #2563eb; font-weight: 600; text-decoration: none;">Create an account</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
